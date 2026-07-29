@@ -1,0 +1,565 @@
+// Solarvision Interactive Script
+
+// Product Database
+const products = [
+  {
+    id: 'inv-hybrid-5',
+    title: '5kW Smart Hybrid Inverter',
+    category: 'inverters',
+    description: 'Highly efficient pure sine wave hybrid inverter. Ideal for medium residential homes and off-grid builds.',
+    price: 1299,
+    badge: 'Best Seller',
+    specs: {
+      'Efficiency': '97.6%',
+      'Phase': 'Single Phase',
+      'Max PV Input': '6500W',
+      'Warranty': '5 Years'
+    }
+  },
+  {
+    id: 'inv-tri-10',
+    title: '10kW Three-Phase Hybrid Inverter',
+    category: 'inverters',
+    description: 'Commercial-grade pure sine wave hybrid inverter with peak power management and rapid grid switching.',
+    price: 2499,
+    badge: 'Pro Series',
+    specs: {
+      'Efficiency': '98.2%',
+      'Phase': 'Three Phase',
+      'Max PV Input': '13000W',
+      'Warranty': '10 Years'
+    }
+  },
+  {
+    id: 'bat-lfp-5',
+    title: '5.12kWh LiFePO4 Battery Module',
+    category: 'batteries',
+    description: 'High capacity lithium iron phosphate battery. Safest chemistry with built-in smart BMS and modular scaling.',
+    price: 1899,
+    badge: 'Popular',
+    specs: {
+      'Chemistry': 'LiFePO4',
+      'Voltage': '51.2V',
+      'Cycle Life': '6000+ Cycles',
+      'BMS': 'Smart Integrated'
+    }
+  },
+  {
+    id: 'bat-lfp-10',
+    title: '10.24kWh Power Tower Battery',
+    category: 'batteries',
+    description: 'Complete high-voltage home battery bank. Stackable, sleek, floor-standing unit for complete energy autonomy.',
+    price: 3499,
+    badge: 'Premium',
+    specs: {
+      'Chemistry': 'LiFePO4',
+      'Voltage': '102.4V',
+      'Cycle Life': '6000+ Cycles',
+      'BMS': 'Smart App-Enabled'
+    }
+  },
+  {
+    id: 'part-wifi',
+    title: 'Smart Wi-Fi Monitoring Dongle',
+    category: 'parts',
+    description: 'Plug-and-play Wi-Fi adapter for real-time app-based solar tracking, diagnostics, and automated alerts.',
+    price: 49,
+    badge: 'Accessory',
+    specs: {
+      'Connection': 'Wi-Fi 2.4GHz',
+      'Range': 'Up to 50m',
+      'Compatability': 'All Models',
+      'Mobile App': 'iOS & Android'
+    }
+  },
+  {
+    id: 'part-bms-board',
+    title: 'DIY 16S 150A Smart BMS Board',
+    category: 'parts',
+    description: 'Premium DIY battery management system with Bluetooth. Ideal for customized custom lithium battery packs.',
+    price: 120,
+    badge: 'DIY Expert',
+    specs: {
+      'Current': '150A Continuous',
+      'Configuration': '16S (48V)',
+      'Interface': 'Bluetooth / App',
+      'Balance Current': '150mA'
+    }
+  }
+];
+
+// Quote Inquiry Basket (Cart)
+let quoteBasket = [];
+
+// DOM Loaded Initialization
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initFaq();
+  renderProducts(products);
+  initProductFilters();
+  initCalculator();
+  initCustomizer();
+  initBasket();
+  initInquiryForms();
+});
+
+// Mobile Nav Menu Toggle
+function initNavbar() {
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+  }
+}
+
+// Render Products Catalog
+function renderProducts(productsToRender) {
+  const grid = document.getElementById('product-catalog-grid');
+  if (!grid) return;
+
+  if (productsToRender.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-light);">No products found matching your search.</div>`;
+    return;
+  }
+
+  grid.innerHTML = productsToRender.map(product => {
+    const specsHTML = Object.entries(product.specs).map(([key, val]) => `
+      <div class="product-spec-item">
+        ${key}: <span>${val}</span>
+      </div>
+    `).join('');
+
+    const iconSVG = getCategorySVG(product.category);
+
+    return `
+      <div class="product-card" data-category="${product.category}">
+        <div class="product-img-placeholder">
+          ${iconSVG}
+          <span class="product-badge">${product.badge}</span>
+        </div>
+        <div class="product-info">
+          <h3>${product.title}</h3>
+          <p class="product-desc">${product.description}</p>
+          <div class="product-specs">
+            ${specsHTML}
+          </div>
+          <div class="product-action">
+            <span class="product-price">$${product.price}</span>
+            <button class="btn add-to-quote-btn" onclick="addToQuoteBasket('${product.id}')">
+              Add to Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Category Specific Icons
+function getCategorySVG(category) {
+  if (category === 'inverters') {
+    return `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="M6 12h12M10 8l-4 4 4 4M14 16l4-4-4-4" />
+      </svg>
+    `;
+  } else if (category === 'batteries') {
+    return `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="7" width="16" height="12" rx="2" />
+        <path d="M18 11h2v2h-2z" />
+        <path d="M6 11h2M12 11h2" />
+      </svg>
+    `;
+  } else {
+    return `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v4M12 16h.01" />
+      </svg>
+    `;
+  }
+}
+
+// Filter and Search Products
+function initProductFilters() {
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const searchInput = document.getElementById('product-search');
+
+  let activeFilter = 'all';
+  let searchTerm = '';
+
+  function applyFilterAndSearch() {
+    let filtered = products;
+    if (activeFilter !== 'all') {
+      filtered = filtered.filter(p => p.category === activeFilter);
+    }
+    if (searchTerm) {
+      filtered = filtered.filter(p => p.title.toLowerCase().includes(searchTerm.toLowerCase()) || p.description.toLowerCase().includes(searchTerm.toLowerCase()));
+    }
+    renderProducts(filtered);
+  }
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFilterAndSearch();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      applyFilterAndSearch();
+    });
+  }
+}
+
+// Interactive Solar & Battery Recommendation Calculator
+function initCalculator() {
+  const calcBtn = document.getElementById('calc-btn');
+  if (!calcBtn) return;
+
+  calcBtn.addEventListener('click', () => {
+    const energyInput = parseFloat(document.getElementById('monthly-energy').value) || 0;
+    const backupHours = parseFloat(document.getElementById('backup-hours').value) || 4;
+
+    // Appliance checkboxes multiplier
+    let applianceLoadW = 0;
+    const appliances = document.querySelectorAll('.appliance-checkbox:checked');
+    appliances.forEach(chk => {
+      applianceLoadW += parseFloat(chk.value);
+    });
+
+    // Peak Sun Hours (standard 4.5 hours)
+    const peakSunHours = 4.5;
+
+    // Monthly Energy Daily average (kWh/day)
+    const dailyKWh = energyInput / 30;
+
+    // 1. Solar Array Size needed to cover monthly bill
+    const solarArrayKW = dailyKWh > 0 ? (dailyKWh / peakSunHours / 0.8) : (applianceLoadW * 1.2 / 1000);
+    const roundedSolarKW = Math.max(1.5, Math.ceil(solarArrayKW * 10) / 10);
+    const panelCount = Math.ceil((roundedSolarKW * 1000) / 450); // Using 450W panels
+
+    // 2. Inverter Recommendation (Needs to support peak concurrent load with 25% safety margin)
+    // If no appliances checked, default standard peak logic based on monthly energy or standard baseline
+    const peakLoadW = applianceLoadW > 0 ? applianceLoadW : (dailyKWh * 1000 / 24) * 2.5;
+    const requiredInverterSizeKW = Math.max(3, Math.ceil((peakLoadW * 1.25) / 1000));
+
+    let recInverter = "5kW Smart Hybrid Inverter";
+    if (requiredInverterSizeKW > 5) {
+      recInverter = "10kW Three-Phase Hybrid Inverter";
+    }
+
+    // 3. Battery Capacity Recommendation
+    // Essential load power * backup hours needed
+    const criticalLoadW = applianceLoadW > 0 ? (applianceLoadW * 0.6) : 1000; // Assume 60% are essential
+    const batteryKWhNeeded = (criticalLoadW * backupHours) / 1000 / 0.8; // 80% DoD safety margin
+    const roundedBatteryKWh = Math.max(5.12, Math.ceil(batteryKWhNeeded * 100) / 100);
+    const batteryModulesNeeded = Math.max(1, Math.ceil(roundedBatteryKWh / 5.12));
+
+    // Dynamic Display of results
+    document.getElementById('rec-inverter').textContent = `${requiredInverterSizeKW}kW`;
+    document.getElementById('rec-battery').textContent = `${roundedBatteryKWh} kWh`;
+    document.getElementById('rec-solar').textContent = `${roundedSolarKW} kW`;
+
+    // Populate recommendation detail box
+    document.getElementById('rec-inverter-model').textContent = recInverter;
+    document.getElementById('rec-battery-modules').textContent = `${batteryModulesNeeded} x 5.12kWh LiFePO4 Module(s)`;
+    document.getElementById('rec-panels-count').textContent = `${panelCount} x 450W Mono Solar Panels`;
+
+    // Show toast
+    showToast("Calculation complete! System recommended.", "success");
+  });
+}
+
+// Inverter & Battery Customizer Build-your-own
+function initCustomizer() {
+  const phaseOpts = document.querySelectorAll('[data-custom-group="phase"]');
+  const chemOpts = document.querySelectorAll('[data-custom-group="chemistry"]');
+  const controllerOpts = document.querySelectorAll('[data-custom-group="controller"]');
+
+  let config = {
+    phase: 'single',
+    chemistry: 'lifepo4',
+    controller: 'mppt',
+    price: 3198
+  };
+
+  function updateVisualizer() {
+    const inverterMockup = document.getElementById('inverter-mockup');
+    const batteryMockup = document.getElementById('battery-mockup');
+
+    // Dynamic Class Styling
+    if (config.phase === 'single') {
+      inverterMockup.className = 'inverter-mockup mockup-blue';
+      document.getElementById('visual-spec-phase').textContent = 'Single-Phase 230V';
+    } else {
+      inverterMockup.className = 'inverter-mockup mockup-orange';
+      document.getElementById('visual-spec-phase').textContent = 'Three-Phase 400V';
+    }
+
+    if (config.chemistry === 'lifepo4') {
+      batteryMockup.className = 'battery-mockup mockup-green';
+      document.getElementById('visual-spec-chem').textContent = 'LiFePO4 Lithium (Safest)';
+    } else {
+      batteryMockup.className = 'battery-mockup mockup-gray';
+      document.getElementById('visual-spec-chem').textContent = 'LTO Oxide (Super Lifespan)';
+    }
+
+    if (config.controller === 'mppt') {
+      document.getElementById('visual-spec-ctrl').textContent = 'Dual high-speed MPPT';
+    } else {
+      document.getElementById('visual-spec-ctrl').textContent = 'Premium Quad MPPT Tracker';
+    }
+
+    // Cost Calculator
+    let basePrice = 2200;
+    if (config.phase === 'three') basePrice += 800;
+    if (config.chemistry === 'lto') basePrice += 1200;
+    if (config.controller === 'quad-mppt') basePrice += 400;
+
+    config.price = basePrice;
+    document.getElementById('custom-price-display').textContent = `$${config.price}`;
+  }
+
+  // Phase toggle click handlers
+  phaseOpts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      phaseOpts.forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      config.phase = opt.dataset.value;
+      updateVisualizer();
+    });
+  });
+
+  // Chemistry toggle click handlers
+  chemOpts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      chemOpts.forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      config.chemistry = opt.dataset.value;
+      updateVisualizer();
+    });
+  });
+
+  // Controller toggle click handlers
+  controllerOpts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      controllerOpts.forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      config.controller = opt.dataset.value;
+      updateVisualizer();
+    });
+  });
+
+  // Handle Customize Cart addition
+  const customizeCartBtn = document.getElementById('add-custom-to-quote');
+  if (customizeCartBtn) {
+    customizeCartBtn.addEventListener('click', () => {
+      const customItem = {
+        id: `custom-sys-${Date.now()}`,
+        title: `Custom Solar Station (${config.phase === 'single' ? '1-Ph' : '3-Ph'})`,
+        category: 'custom',
+        price: config.price,
+        description: `Custom build containing: ${config.phase === 'single' ? 'Single' : 'Three'} Phase, ${config.chemistry.toUpperCase()} chemistry batteries, and ${config.controller.toUpperCase()} charger.`,
+        specs: {}
+      };
+
+      quoteBasket.push(customItem);
+      updateBasketUI();
+      openBasket();
+      showToast("Custom Power system added to inquiry basket!", "success");
+    });
+  }
+
+  // Initial render of visual specs
+  updateVisualizer();
+}
+
+// Basket UI & Quote Handler
+function initBasket() {
+  const cartIconBtn = document.getElementById('cart-icon-btn');
+  const drawerCloseBtn = document.getElementById('drawer-close-btn');
+  const quoteDrawer = document.getElementById('quote-drawer');
+  const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+  if (cartIconBtn && quoteDrawer && drawerBackdrop) {
+    cartIconBtn.addEventListener('click', openBasket);
+    drawerCloseBtn.addEventListener('click', closeBasket);
+    drawerBackdrop.addEventListener('click', closeBasket);
+  }
+}
+
+function openBasket() {
+  document.getElementById('quote-drawer').classList.add('open');
+  document.getElementById('drawer-backdrop').classList.add('open');
+}
+
+function closeBasket() {
+  document.getElementById('quote-drawer').classList.remove('open');
+  document.getElementById('drawer-backdrop').classList.remove('open');
+}
+
+// Global functions for Basket modification
+window.addToQuoteBasket = function(productId) {
+  const prod = products.find(p => p.id === productId);
+  if (!prod) return;
+
+  // Add duplicates if clicked again
+  quoteBasket.push({...prod, id: `${prod.id}-${Date.now()}`}); // unique temporary ID
+  updateBasketUI();
+  openBasket();
+  showToast(`${prod.title} added to quote requests.`, "success");
+};
+
+window.removeFromBasket = function(tempId) {
+  quoteBasket = quoteBasket.filter(item => item.id !== tempId);
+  updateBasketUI();
+  showToast("Item removed from quote.", "info");
+};
+
+function updateBasketUI() {
+  const badge = document.getElementById('cart-badge');
+  const drawerItems = document.getElementById('drawer-items');
+  const drawerFooter = document.getElementById('drawer-footer');
+
+  badge.textContent = quoteBasket.length;
+
+  if (quoteBasket.length === 0) {
+    drawerItems.innerHTML = `
+      <div class="drawer-empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+        </svg>
+        <p>Your inquiry cart is empty. Explore catalog to add inverters, batteries or components.</p>
+      </div>
+    `;
+    drawerFooter.style.display = 'none';
+  } else {
+    drawerItems.innerHTML = quoteBasket.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-details">
+          <h4>${item.title}</h4>
+          <p>$${item.price} - Category: ${item.category.toUpperCase()}</p>
+        </div>
+        <button class="cart-item-remove-btn" onclick="removeFromBasket('${item.id}')">Remove</button>
+      </div>
+    `).join('');
+
+    const estTotal = quoteBasket.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('est-total').textContent = `$${estTotal}`;
+    drawerFooter.style.display = 'block';
+  }
+}
+
+// Inquiry Form Handling & Success Modals
+function initInquiryForms() {
+  const inquiryForm = document.getElementById('direct-inquiry-form');
+  const checkoutBtn = document.getElementById('quote-checkout-btn');
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalCloseBtn = document.getElementById('modal-close-btn');
+
+  // Submit main inquiry form
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userName = document.getElementById('inquiry-name').value;
+      showSuccessModal(`Thank you, ${userName}! Your customized solar inquiry has been received. Our professional Solarvision engineer will review your specs and email your tailored solar proposal within 24 hours.`);
+      inquiryForm.reset();
+    });
+  }
+
+  // Process Inquiry cart submission
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      const itemsCount = quoteBasket.length;
+      if (itemsCount === 0) return;
+
+      closeBasket();
+      quoteBasket = [];
+      updateBasketUI();
+
+      showSuccessModal(`Quote Request submitted successfully! Your custom catalog selections (${itemsCount} item(s)) have been compiled. A Solarvision representative will contact you with bulk-discounted pricing within 24 hours.`);
+    });
+  }
+
+  if (modalCloseBtn && modalOverlay) {
+    modalCloseBtn.addEventListener('click', () => {
+      modalOverlay.classList.remove('open');
+    });
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('open');
+      }
+    });
+  }
+}
+
+function showSuccessModal(message) {
+  const modalText = document.getElementById('modal-message');
+  const modalOverlay = document.getElementById('modal-overlay');
+
+  if (modalText && modalOverlay) {
+    modalText.textContent = message;
+    modalOverlay.classList.add('open');
+  }
+}
+
+// FAQ Section Collapsible / Accordion
+function initFaq() {
+  const faqHeaders = document.querySelectorAll('.faq-header');
+
+  faqHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+      const parent = header.parentElement;
+      const isActive = parent.classList.contains('active');
+
+      // Close all first (Accordion style)
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      if (!isActive) {
+        parent.classList.add('active');
+      }
+    });
+  });
+}
+
+// Utility function to trigger beautiful floating screen notifications (Toasts)
+function showToast(message, type = 'success') {
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `
+    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+    </svg>
+    <span>${message}</span>
+  `;
+
+  container.appendChild(toast);
+
+  // Remove toast after 3.5s
+  setTimeout(() => {
+    toast.style.animation = 'slideInLeft 0.3s ease reverse';
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3500);
+}
