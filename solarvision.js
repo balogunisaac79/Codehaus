@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCustomizer();
   initBasket();
   initInquiryForms();
+  initCountdownTimer();
 });
 
 // Mobile Nav Menu Toggle
@@ -533,6 +534,46 @@ function initFaq() {
       }
     });
   });
+}
+
+// Urgency Countdown Timer (Sets standard lock time: 3 days, 4 hours, 12 mins from current view)
+function initCountdownTimer() {
+  const daysEl = document.getElementById('timer-days');
+  const hoursEl = document.getElementById('timer-hours');
+  const minsEl = document.getElementById('timer-mins');
+  const secsEl = document.getElementById('timer-secs');
+
+  if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+  // Set the end target dynamically to exactly 3 days in the future for static demo persistence
+  const targetTime = Date.now() + (3 * 24 * 60 * 60 * 1000) + (4 * 60 * 60 * 1000);
+
+  function updateTimer() {
+    const now = Date.now();
+    const diff = targetTime - now;
+
+    if (diff <= 0) {
+      clearInterval(timerInterval);
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minsEl.textContent = '00';
+      secsEl.textContent = '00';
+      return;
+    }
+
+    const days = Math.floor(diff / (24 * 60 * 60 * 1000));
+    const hours = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+    const mins = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+    const secs = Math.floor((diff % (60 * 1000)) / 1000);
+
+    daysEl.textContent = days.toString().padStart(2, '0');
+    hoursEl.textContent = hours.toString().padStart(2, '0');
+    minsEl.textContent = mins.toString().padStart(2, '0');
+    secsEl.textContent = secs.toString().padStart(2, '0');
+  }
+
+  updateTimer();
+  const timerInterval = setInterval(updateTimer, 1000);
 }
 
 // Utility function to trigger beautiful floating screen notifications (Toasts)
