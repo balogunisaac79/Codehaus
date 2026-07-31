@@ -1,13 +1,13 @@
 // Solarvision Interactive Script
 
-// Product Database
+// Product Database (Localized for solarvision.ng in Nigerian Naira ₦)
 const products = [
   {
     id: 'inv-hybrid-5',
     title: '5kW Smart Hybrid Inverter',
     category: 'inverters',
-    description: 'Highly efficient pure sine wave hybrid inverter. Ideal for medium residential homes and off-grid builds.',
-    price: 1299,
+    description: 'Highly efficient pure sine wave hybrid inverter. Ideal for medium residential homes and off-grid builds in Lagos/Abuja.',
+    price: 1500000,
     badge: 'Best Seller',
     specs: {
       'Efficiency': '97.6%',
@@ -21,7 +21,7 @@ const products = [
     title: '10kW Three-Phase Hybrid Inverter',
     category: 'inverters',
     description: 'Commercial-grade pure sine wave hybrid inverter with peak power management and rapid grid switching.',
-    price: 2499,
+    price: 2900000,
     badge: 'Pro Series',
     specs: {
       'Efficiency': '98.2%',
@@ -35,7 +35,7 @@ const products = [
     title: '5.12kWh LiFePO4 Battery Module',
     category: 'batteries',
     description: 'High capacity lithium iron phosphate battery. Safest chemistry with built-in smart BMS and modular scaling.',
-    price: 1899,
+    price: 2200000,
     badge: 'Popular',
     specs: {
       'Chemistry': 'LiFePO4',
@@ -49,7 +49,7 @@ const products = [
     title: '10.24kWh Power Tower Battery',
     category: 'batteries',
     description: 'Complete high-voltage home battery bank. Stackable, sleek, floor-standing unit for complete energy autonomy.',
-    price: 3499,
+    price: 4000000,
     badge: 'Premium',
     specs: {
       'Chemistry': 'LiFePO4',
@@ -59,31 +59,31 @@ const products = [
     }
   },
   {
-    id: 'part-wifi',
-    title: 'Smart Wi-Fi Monitoring Dongle',
+    id: 'part-powertank',
+    title: '1000W Solarvision Power Tank',
     category: 'parts',
-    description: 'Plug-and-play Wi-Fi adapter for real-time app-based solar tracking, diagnostics, and automated alerts.',
-    price: 49,
-    badge: 'Accessory',
+    description: 'Nigeria-made high capacity solar generator. Portable, rugged, ideal for continuous laptop and appliance charging.',
+    price: 150000,
+    badge: 'Promo',
     specs: {
-      'Connection': 'Wi-Fi 2.4GHz',
-      'Range': 'Up to 50m',
-      'Compatability': 'All Models',
-      'Mobile App': 'iOS & Android'
+      'Capacity': '1000W / 1kWh',
+      'Outlets': '2x AC 220V, USB-C',
+      'Weight': '8.5kg',
+      'Solar Charging': 'Up to 200W'
     }
   },
   {
-    id: 'part-bms-board',
-    title: 'DIY 16S 150A Smart BMS Board',
+    id: 'part-powerbank',
+    title: 'Solarvision Smart Laptop Powerbank',
     category: 'parts',
-    description: 'Premium DIY battery management system with Bluetooth. Ideal for customized custom lithium battery packs.',
-    price: 120,
-    badge: 'DIY Expert',
+    description: 'Super-fast charging heavy-duty power bank with multi-voltage outputs for laptops, routers, and phones.',
+    price: 110000,
+    badge: 'Fast Seller',
     specs: {
-      'Current': '150A Continuous',
-      'Configuration': '16S (48V)',
-      'Interface': 'Bluetooth / App',
-      'Balance Current': '150mA'
+      'Capacity': '96,000mAh',
+      'DC Output': '12V/15V/19V/24V',
+      'USB-PD': '100W Max',
+      'Solar Input': 'DC 18V'
     }
   }
 ];
@@ -148,7 +148,7 @@ function renderProducts(productsToRender) {
             ${specsHTML}
           </div>
           <div class="product-action">
-            <span class="product-price">$${product.price}</span>
+            <span class="product-price">₦${product.price.toLocaleString()}</span>
             <button class="btn add-to-quote-btn" onclick="addToQuoteBasket('${product.id}')">
               Add to Quote
             </button>
@@ -291,7 +291,7 @@ function initCustomizer() {
     phase: 'single',
     chemistry: 'lifepo4',
     controller: 'mppt',
-    price: 3198
+    price: 3700000
   };
 
   function updateVisualizer() {
@@ -321,14 +321,14 @@ function initCustomizer() {
       document.getElementById('visual-spec-ctrl').textContent = 'Premium Quad MPPT Tracker';
     }
 
-    // Cost Calculator
-    let basePrice = 2200;
-    if (config.phase === 'three') basePrice += 800;
-    if (config.chemistry === 'lto') basePrice += 1200;
-    if (config.controller === 'quad-mppt') basePrice += 400;
+    // Cost Calculator (Naira ₦)
+    let basePrice = 3700000;
+    if (config.phase === 'three') basePrice += 1200000;
+    if (config.chemistry === 'lto') basePrice += 1800000;
+    if (config.controller === 'quad-mppt') basePrice += 600000;
 
     config.price = basePrice;
-    document.getElementById('custom-price-display').textContent = `$${config.price}`;
+    document.getElementById('custom-price-display').textContent = `₦${config.price.toLocaleString()}`;
   }
 
   // Phase toggle click handlers
@@ -450,14 +450,14 @@ function updateBasketUI() {
       <div class="cart-item">
         <div class="cart-item-details">
           <h4>${item.title}</h4>
-          <p>$${item.price} - Category: ${item.category.toUpperCase()}</p>
+          <p>₦${item.price.toLocaleString()} - Category: ${item.category.toUpperCase()}</p>
         </div>
         <button class="cart-item-remove-btn" onclick="removeFromBasket('${item.id}')">Remove</button>
       </div>
     `).join('');
 
     const estTotal = quoteBasket.reduce((sum, item) => sum + item.price, 0);
-    document.getElementById('est-total').textContent = `$${estTotal}`;
+    document.getElementById('est-total').textContent = `₦${estTotal.toLocaleString()}`;
     drawerFooter.style.display = 'block';
   }
 }
