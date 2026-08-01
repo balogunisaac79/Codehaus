@@ -106,8 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Mobile Nav Menu Toggle
 function initNavbar() {
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navMenu = document.querySelector('.nav-menu');
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
 
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
@@ -191,6 +191,8 @@ function initProductFilters() {
   const filterButtons = document.querySelectorAll('.filter-btn');
   const searchInput = document.getElementById('product-search');
 
+  if (filterButtons.length === 0 && !searchInput) return;
+
   let activeFilter = 'all';
   let searchTerm = '';
 
@@ -267,14 +269,22 @@ function initCalculator() {
     const batteryModulesNeeded = Math.max(1, Math.ceil(roundedBatteryKWh / 5.12));
 
     // Dynamic Display of results
-    document.getElementById('rec-inverter').textContent = `${requiredInverterSizeKW}kW`;
-    document.getElementById('rec-battery').textContent = `${roundedBatteryKWh} kWh`;
-    document.getElementById('rec-solar').textContent = `${roundedSolarKW} kW`;
+    const invEl = document.getElementById('rec-inverter');
+    const batEl = document.getElementById('rec-battery');
+    const solEl = document.getElementById('rec-solar');
+
+    if (invEl) invEl.textContent = `${requiredInverterSizeKW}kW`;
+    if (batEl) batEl.textContent = `${roundedBatteryKWh} kWh`;
+    if (solEl) solEl.textContent = `${roundedSolarKW} kW`;
 
     // Populate recommendation detail box
-    document.getElementById('rec-inverter-model').textContent = recInverter;
-    document.getElementById('rec-battery-modules').textContent = `${batteryModulesNeeded} x 5.12kWh LiFePO4 Module(s)`;
-    document.getElementById('rec-panels-count').textContent = `${panelCount} x 450W Mono Solar Panels`;
+    const invModelEl = document.getElementById('rec-inverter-model');
+    const batModEl = document.getElementById('rec-battery-modules');
+    const panCountEl = document.getElementById('rec-panels-count');
+
+    if (invModelEl) invModelEl.textContent = recInverter;
+    if (batModEl) batModEl.textContent = `${batteryModulesNeeded} x 5.12kWh LiFePO4 Module(s)`;
+    if (panCountEl) panCountEl.textContent = `${panelCount} x 450W Mono Solar Panels`;
 
     // Show toast
     showToast("Calculation complete! System recommended.", "success");
@@ -286,6 +296,8 @@ function initCustomizer() {
   const phaseOpts = document.querySelectorAll('[data-custom-group="phase"]');
   const chemOpts = document.querySelectorAll('[data-custom-group="chemistry"]');
   const controllerOpts = document.querySelectorAll('[data-custom-group="controller"]');
+
+  if (phaseOpts.length === 0) return; // Exit if not on page
 
   let config = {
     phase: 'single',
@@ -300,25 +312,30 @@ function initCustomizer() {
 
     // Dynamic Class Styling
     if (config.phase === 'single') {
-      inverterMockup.className = 'inverter-mockup mockup-blue';
-      document.getElementById('visual-spec-phase').textContent = 'Single-Phase 230V';
+      if (inverterMockup) inverterMockup.className = 'inverter-mockup mockup-blue';
+      const phaseSpec = document.getElementById('visual-spec-phase');
+      if (phaseSpec) phaseSpec.textContent = 'Single-Phase 230V';
     } else {
-      inverterMockup.className = 'inverter-mockup mockup-orange';
-      document.getElementById('visual-spec-phase').textContent = 'Three-Phase 400V';
+      if (inverterMockup) inverterMockup.className = 'inverter-mockup mockup-orange';
+      const phaseSpec = document.getElementById('visual-spec-phase');
+      if (phaseSpec) phaseSpec.textContent = 'Three-Phase 400V';
     }
 
     if (config.chemistry === 'lifepo4') {
-      batteryMockup.className = 'battery-mockup mockup-green';
-      document.getElementById('visual-spec-chem').textContent = 'LiFePO4 Lithium (Safest)';
+      if (batteryMockup) batteryMockup.className = 'battery-mockup mockup-green';
+      const chemSpec = document.getElementById('visual-spec-chem');
+      if (chemSpec) chemSpec.textContent = 'LiFePO4 Lithium (Safest)';
     } else {
-      batteryMockup.className = 'battery-mockup mockup-gray';
-      document.getElementById('visual-spec-chem').textContent = 'LTO Oxide (Super Lifespan)';
+      if (batteryMockup) batteryMockup.className = 'battery-mockup mockup-gray';
+      const chemSpec = document.getElementById('visual-spec-chem');
+      if (chemSpec) chemSpec.textContent = 'LTO Oxide (Super Lifespan)';
     }
 
+    const ctrlSpec = document.getElementById('visual-spec-ctrl');
     if (config.controller === 'mppt') {
-      document.getElementById('visual-spec-ctrl').textContent = 'Dual high-speed MPPT';
+      if (ctrlSpec) ctrlSpec.textContent = 'Dual high-speed MPPT';
     } else {
-      document.getElementById('visual-spec-ctrl').textContent = 'Premium Quad MPPT Tracker';
+      if (ctrlSpec) ctrlSpec.textContent = 'Premium Quad MPPT Tracker';
     }
 
     // Cost Calculator (Naira ₦)
@@ -328,7 +345,8 @@ function initCustomizer() {
     if (config.controller === 'quad-mppt') basePrice += 600000;
 
     config.price = basePrice;
-    document.getElementById('custom-price-display').textContent = `₦${config.price.toLocaleString()}`;
+    const priceDisplay = document.getElementById('custom-price-display');
+    if (priceDisplay) priceDisplay.textContent = `₦${config.price.toLocaleString()}`;
   }
 
   // Phase toggle click handlers
@@ -400,13 +418,17 @@ function initBasket() {
 }
 
 function openBasket() {
-  document.getElementById('quote-drawer').classList.add('open');
-  document.getElementById('drawer-backdrop').classList.add('open');
+  const drawer = document.getElementById('quote-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (drawer) drawer.classList.add('open');
+  if (backdrop) backdrop.classList.add('open');
 }
 
 function closeBasket() {
-  document.getElementById('quote-drawer').classList.remove('open');
-  document.getElementById('drawer-backdrop').classList.remove('open');
+  const drawer = document.getElementById('quote-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (drawer) drawer.classList.remove('open');
+  if (backdrop) backdrop.classList.remove('open');
 }
 
 // Global functions for Basket modification
@@ -432,7 +454,9 @@ function updateBasketUI() {
   const drawerItems = document.getElementById('drawer-items');
   const drawerFooter = document.getElementById('drawer-footer');
 
-  badge.textContent = quoteBasket.length;
+  if (badge) badge.textContent = quoteBasket.length;
+
+  if (!drawerItems) return;
 
   if (quoteBasket.length === 0) {
     drawerItems.innerHTML = `
@@ -444,7 +468,7 @@ function updateBasketUI() {
         <p>Your inquiry cart is empty. Explore catalog to add inverters, batteries or components.</p>
       </div>
     `;
-    drawerFooter.style.display = 'none';
+    if (drawerFooter) drawerFooter.style.display = 'none';
   } else {
     drawerItems.innerHTML = quoteBasket.map(item => `
       <div class="cart-item">
@@ -457,8 +481,9 @@ function updateBasketUI() {
     `).join('');
 
     const estTotal = quoteBasket.reduce((sum, item) => sum + item.price, 0);
-    document.getElementById('est-total').textContent = `₦${estTotal.toLocaleString()}`;
-    drawerFooter.style.display = 'block';
+    const estTotalEl = document.getElementById('est-total');
+    if (estTotalEl) estTotalEl.textContent = `₦${estTotal.toLocaleString()}`;
+    if (drawerFooter) drawerFooter.style.display = 'block';
   }
 }
 

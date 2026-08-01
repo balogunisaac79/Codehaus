@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIY Shop & Parts Catalog | Solarvision Nigeria</title>
+  <link rel="stylesheet" href="solarvision.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-container">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 7v10M7 12h10" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">Solar<span>vision</span></div>
+      </div>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="solarvision.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="shop.html" class="nav-link active">DIY Shop</a>
+        <a href="calculator.html" class="nav-link">Sizing Calculator</a>
+        <a href="contact.html" class="nav-link">Book Site Audit</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn cart-icon-btn" id="cart-icon-btn" aria-label="Inquiry Basket">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <a href="contact.html" class="btn btn-primary">Book Site Audit</a>
+        <button class="btn menu-toggle" aria-label="Toggle navigation" id="menu-toggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION: BROWSE & SHOP -->
+  <section class="solution-section">
+    <div class="section-header">
+      <span class="section-tag">Direct Factory Store</span>
+      <h2>Premium Inverters, Battery Banks & DIY Parts</h2>
+      <p>Browse individual certified components or build your own custom setup with loose parts warrantied for high-performance home solar assemblies.</p>
+    </div>
+
+    <!-- Live Modular System Customizer (Injected into Shop Page) -->
+    <div class="solution-block customizer-block" id="customizer">
+      <div class="block-header">
+        <h3>Design Your Custom Battery Cabinet Rack</h3>
+        <p>Choose your power phase, select your battery energy cell chemistry, and scale charging parameters in real-time.</p>
+      </div>
+
+      <div class="customizer-wrapper">
+        <div class="customizer-preview">
+          <span class="customizer-badge">Live Spec Builder</span>
+          <div class="visualizer-box">
+            <div class="inverter-mockup mockup-blue" id="inverter-mockup">
+              <div class="customizer-lcd">120V IN - 230V OUT</div>
+              <div class="status-indicator"></div>
+            </div>
+            <div class="battery-mockup mockup-green" id="battery-mockup">
+              <div class="battery-charge-bars">
+                <div class="battery-bar"></div>
+                <div class="battery-bar"></div>
+                <div class="battery-bar"></div>
+                <div class="battery-bar"></div>
+              </div>
+              <div class="status-indicator"></div>
+            </div>
+          </div>
+
+          <div class="visualizer-specs">
+            <div class="visualizer-specs-row">
+              <span>Phase Output:</span>
+              <strong id="visual-spec-phase">Single-Phase 230V</strong>
+            </div>
+            <div class="visualizer-specs-row" style="margin-top: 0.5rem;">
+              <span>Battery Tech:</span>
+              <strong id="visual-spec-chem">LiFePO4 Lithium (Safest)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="customizer-options">
+          <h4>Configure Specifications</h4>
+          <div class="custom-option-group">
+            <label>1. Grid Phase Power</label>
+            <div class="option-cards">
+              <div class="option-card active" data-custom-group="phase" data-value="single">
+                <h5>Single-Phase</h5>
+                <span>Standard Home 230V</span>
+              </div>
+              <div class="option-card" data-custom-group="phase" data-value="three">
+                <h5>Three-Phase</h5>
+                <span>Heavy Load / Industrial (+₦1,200,000)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-option-group">
+            <label>2. Battery Energy Cell Chemistry</label>
+            <div class="option-cards">
+              <div class="option-card active" data-custom-group="chemistry" data-value="lifepo4">
+                <h5>LiFePO4 (LFP)</h5>
+                <span>Standard Safety (6000+ Cycles)</span>
+              </div>
+              <div class="option-card" data-custom-group="chemistry" data-value="lto">
+                <h5>LTO (Titanate)</h5>
+                <span>Extreme Temps / Lifespan (+₦1,800,000)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-option-group">
+            <label>3. Solar Charging Unit Speed</label>
+            <div class="option-cards">
+              <div class="option-card active" data-custom-group="controller" data-value="mppt">
+                <h5>Dual MPPT</h5>
+                <span>Standard Charging Tracker</span>
+              </div>
+              <div class="option-card" data-custom-group="controller" data-value="quad-mppt">
+                <h5>Quad MPPT</h5>
+                <span>Advanced Charging Tracker (+₦600,000)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="customizer-actions">
+            <div style="flex-grow: 1;">
+              <p style="font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Estimated Configuration Cost</p>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--primary);" id="custom-price-display">₦3,700,000</div>
+            </div>
+            <button class="btn btn-primary" id="add-custom-to-quote" style="padding: 0 1.5rem;">Add Build to Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Catalog Filter System -->
+    <div class="solution-block catalog-block" id="products">
+      <div class="block-header">
+        <h3>Browse Our Core Components</h3>
+        <p>Purchase custom configuration parts or individual add-ons.</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-tabs">
+          <button class="btn filter-btn active" data-filter="all">All Equipment</button>
+          <button class="btn filter-btn" data-filter="inverters">Inverters</button>
+          <button class="btn filter-btn" data-filter="batteries">Batteries</button>
+          <button class="btn filter-btn" data-filter="parts">Accessories & Parts</button>
+        </div>
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" id="product-search" placeholder="Search catalog..." />
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-catalog-grid"></div>
+    </div>
+  </section>
+
+  <!-- QUOTE BASKET SLIDE-OUT DRAWER -->
+  <div class="quote-drawer" id="quote-drawer">
+    <div class="drawer-header">
+      <h3>Inquiry Basket</h3>
+      <button class="btn drawer-close-btn" id="drawer-close-btn">✕</button>
+    </div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div class="drawer-footer" id="drawer-footer" style="display: none;">
+      <div class="drawer-footer-row">
+        <span>Est. Configuration Total:</span>
+        <span id="est-total">₦0</span>
+      </div>
+      <button class="btn quote-checkout-btn" id="quote-checkout-btn">Submit Quote Request</button>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- SUCCESS MODAL POPUP -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon-success">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </div>
+      <h3>Inquiry Received!</h3>
+      <p id="modal-message">Your custom specs have been submitted successfully. A Solarvision Nigeria solar engineer will contact you shortly.</p>
+      <button class="btn btn-primary" id="modal-close-btn" style="padding: 0.75rem 2rem;">Awesome, Thanks!</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="solar-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>Solar<span>vision</span></h4>
+        <p>Engineering premium hybrid inverters, safe battery packs, and open-source DIY hardware for a decentralized power grid.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">t</a>
+          <a href="#" class="social-btn">in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="shop.html">Hybrid Inverters</a></li>
+          <li><a href="shop.html">LiFePO4 Batteries</a></li>
+          <li><a href="shop.html">DIY Parts</a></li>
+          <li><a href="shop.html">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <ul>
+          <li><a href="calculator.html">Sizing Calculator</a></li>
+          <li><a href="shop.html">Visual System Customizer</a></li>
+          <li><a href="contact.html">Book Site Audit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Solarvision Nigeria Ltd. All rights reserved. Powered by Codehaus.</p>
+      <p>Terms of Service | Privacy Policy</p>
+    </div>
+  </footer>
+
+  <script src="solarvision.js"></script>
+</body>
+</html>

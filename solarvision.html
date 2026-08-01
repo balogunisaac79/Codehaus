@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solarvision | 100% Energy Autonomy & Premium Smart Solar Hardware</title>
+  <title>Solarvision Nigeria | 100% Energy Autonomy & Premium Smart Solar Hardware</title>
   <link rel="stylesheet" href="solarvision.css" />
 </head>
 <body>
@@ -21,10 +21,11 @@
       </div>
 
       <nav class="nav-menu" id="nav-menu">
-        <a href="#result" class="nav-link active">The Result</a>
-        <a href="#solution" class="nav-link">Our Solutions</a>
-        <a href="#testimonials" class="nav-link">Success Stories</a>
-        <a href="#urgency" class="nav-link">Get Started</a>
+        <a href="solarvision.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="shop.html" class="nav-link">DIY Shop</a>
+        <a href="calculator.html" class="nav-link">Sizing Calculator</a>
+        <a href="contact.html" class="nav-link">Book Site Audit</a>
       </nav>
 
       <div class="nav-actions">
@@ -35,8 +36,8 @@
           </svg>
           <span class="cart-badge" id="cart-badge">0</span>
         </button>
-        <a href="#urgency" class="btn btn-primary">Book Site Audit</a>
-        <button class="btn menu-toggle" aria-label="Toggle navigation">☰</button>
+        <a href="contact.html" class="btn btn-primary">Book Site Audit</a>
+        <button class="btn menu-toggle" aria-label="Toggle navigation" id="menu-toggle">☰</button>
       </div>
     </div>
   </header>
@@ -50,7 +51,7 @@
         <p class="hero-lead">Stop renting power from a failing grid and paying extreme fuel costs. Experience the ultimate peace of mind with continuous, uninterrupted power and guaranteed zero utility costs—powered by the world's most robust hybrid inverters and lithium storage batteries.</p>
 
         <div class="hero-cta">
-          <a href="#solution" class="btn btn-primary">Design Your Solution</a>
+          <a href="shop.html" class="btn btn-primary">Design Your Solution</a>
           <a href="#testimonials" class="btn btn-secondary">See Real Savings</a>
         </div>
 
@@ -85,7 +86,7 @@
             </div>
             <div class="spec-row">
               <span>Grid Overheads</span>
-              <span style="color: var(--secondary); font-weight: bold;">-₦150,000 Saved/Mo</span>
+              <span style="color: var(--primary); font-weight: bold;">-₦150,000 Saved/Mo</span>
             </div>
             <div class="spec-row">
               <span>Switching Time</span>
@@ -101,238 +102,33 @@
     </div>
   </section>
 
-  <!-- SECTION 2: THE SOLUTION (Interactive Tools & Catalog) -->
-  <section id="solution" class="solution-section">
-    <div class="solution-intro">
-      <div class="section-header">
-        <span class="section-tag">The Solarvision Solution</span>
-        <h2>Military-Grade Hardware Configured for Your Specific Load</h2>
-        <p>Achieving absolute energy freedom requires custom engineering, not boilerplate answers. Use our world-class interactive tools below to size, customize, and secure your engineered power system.</p>
-      </div>
+  <!-- SECTION 2: BRAND TRUST / MULTI-PAGE CALLOUTS -->
+  <section class="solution-section">
+    <div class="section-header">
+      <span class="section-tag">Engineered For Performance</span>
+      <h2>Why 10,000+ Nigerian Homes Choose Solarvision</h2>
+      <p>We combine high-performance premium hardware with local expertise to construct solar solutions that outlast traditional power grids.</p>
     </div>
 
-    <!-- Solution Sub-Section A: Smart System Load Sizing Calculator -->
-    <div class="solution-block calculator-block" id="calculator">
-      <div class="block-header">
-        <h3>Step 1: Size Your Exact System Capacity</h3>
-        <p>No guesswork. Calculate the precise hybrid power station configuration required to keep your essential home appliances humming and maintain comfort through extended outages.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-rating">⚡</div>
+        <h3 style="margin-bottom: 0.5rem; color: var(--secondary);">Seamless Sizing</h3>
+        <p class="product-desc">Never buy a boilerplate size. Use our specialized calculator tool to determine precise household load requirements.</p>
+        <a href="calculator.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">Open Calculator</a>
       </div>
-
-      <div class="calculator-wrapper">
-        <div class="calc-inputs">
-          <h4 class="calc-title">Configure Your Loads</h4>
-
-          <div class="calc-form-group">
-            <label for="monthly-energy">Estimated Monthly Electricity Bill (kWh)</label>
-            <input type="number" id="monthly-energy" min="0" value="450" placeholder="e.g. 450" />
-          </div>
-
-          <div class="calc-form-group">
-            <label for="backup-hours">Desired Essential Backup Duration (Hours)</label>
-            <select id="backup-hours">
-              <option value="2">2 Hours (Standard Outage)</option>
-              <option value="4" selected>4 Hours (Extended Load-shedding)</option>
-              <option value="8">8 Hours (Overnight Autonomy)</option>
-              <option value="12">12 Hours (Half-Day Off-Grid)</option>
-            </select>
-          </div>
-
-          <div class="calc-form-group">
-            <label>Identify Active Essential Appliances (Simultaneous Peak Load):</label>
-            <div class="appliance-selector">
-              <label class="appliance-checkbox-label">
-                <input type="checkbox" class="appliance-checkbox" value="1500" checked />
-                Air Conditioner / Heater (1500W)
-              </label>
-              <label class="appliance-checkbox-label">
-                <input type="checkbox" class="appliance-checkbox" value="300" checked />
-                Fridge / Freezer (300W)
-              </label>
-              <label class="appliance-checkbox-label">
-                <input type="checkbox" class="appliance-checkbox" value="1000" />
-                Microwave / Kettle (1000W)
-              </label>
-              <label class="appliance-checkbox-label">
-                <input type="checkbox" class="appliance-checkbox" value="200" checked />
-                Television & Internet (200W)
-              </label>
-              <label class="appliance-checkbox-label">
-                <input type="checkbox" class="appliance-checkbox" value="150" checked />
-                Home Lighting (150W)
-              </label>
-              <label class="appliance-checkbox-label">
-                <input type="checkbox" class="appliance-checkbox" value="500" />
-                Water Pump (500W)
-              </label>
-            </div>
-          </div>
-
-          <button class="btn calc-btn" id="calc-btn">Calculate Power Setup</button>
-        </div>
-
-        <div class="calculator-outputs">
-          <h4 class="calc-title">Engineered Capacity Target</h4>
-
-          <div class="result-card">
-            <div class="result-title">Hybrid Inverter Size</div>
-            <div class="result-value" id="rec-inverter">5kW</div>
-            <p class="result-description">Required inverter size calculated with 25% safety overhead to handle starting induction currents safely.</p>
-          </div>
-
-          <div class="result-card">
-            <div class="result-title">Recommended Battery Bank Capacity</div>
-            <div class="result-value" id="rec-battery">10.75 kWh</div>
-            <p class="result-description">Calculated target using high-grade Lithium LiFePO4 batteries limited to max 80% Depth-of-Discharge (DoD) for cell longevity.</p>
-          </div>
-
-          <div class="result-card">
-            <div class="result-title">Required Solar Panel Array</div>
-            <div class="result-value" id="rec-solar">4.5 kW</div>
-            <p class="result-description">Target solar array generation required to completely recharge standard reserves assuming 4.5 average daily peak sun hours.</p>
-          </div>
-
-          <div class="rec-system-box">
-            <h5>Matching Hardware Pack:</h5>
-            <ul>
-              <li>Inverter: <strong id="rec-inverter-model">5kW Smart Hybrid Inverter</strong></li>
-              <li>Batteries: <strong id="rec-battery-modules">2 x 5.12kWh LiFePO4 Module(s)</strong></li>
-              <li>Panels: <strong id="rec-panels-count">10 x 450W Mono Solar Panels</strong></li>
-            </ul>
-          </div>
-        </div>
+      <div class="testimonial-card">
+        <div class="testimonial-rating">🛠️</div>
+        <h3 style="margin-bottom: 0.5rem; color: var(--secondary);">Custom Cabinet Builder</h3>
+        <p class="product-desc">Design custom single-phase and three-phase storage layouts online. Real-time visual tracking of battery module parameters.</p>
+        <a href="shop.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">Build Custom Kit</a>
       </div>
-    </div>
-
-    <!-- Solution Sub-Section B: Live Modular System Customizer -->
-    <div class="solution-block customizer-block" id="customizer">
-      <div class="block-header">
-        <h3>Step 2: Customize Your Custom Battery Cabinet</h3>
-        <p>Design a system that aligns with your infrastructure constraints. Choose your phase, select premium battery cell chemistries, and scale your solar tracking modules in real-time.</p>
+      <div class="testimonial-card">
+        <div class="testimonial-rating">🌍</div>
+        <h3 style="margin-bottom: 0.5rem; color: var(--secondary);">100% Local Engineering</h3>
+        <p class="product-desc">All products backed by our comprehensive warranty and dedicated customer technical support desks based in Nigeria.</p>
+        <a href="about.html" class="btn btn-secondary" style="margin-top: auto; text-align: center;">About Our Brand</a>
       </div>
-
-      <div class="customizer-wrapper">
-        <!-- Customizer Left: Live Interactive Mockup Visualizer -->
-        <div class="customizer-preview">
-          <span class="customizer-badge">Live Spec Builder</span>
-
-          <div class="visualizer-box">
-            <!-- Inverter Visual Mockup -->
-            <div class="inverter-mockup mockup-blue" id="inverter-mockup">
-              <div class="customizer-lcd">120V IN - 230V OUT</div>
-              <div class="status-indicator"></div>
-            </div>
-
-            <!-- Battery Visual Mockup -->
-            <div class="battery-mockup mockup-green" id="battery-mockup">
-              <div class="battery-charge-bars">
-                <div class="battery-bar"></div>
-                <div class="battery-bar"></div>
-                <div class="battery-bar"></div>
-                <div class="battery-bar"></div>
-              </div>
-              <div class="status-indicator"></div>
-            </div>
-          </div>
-
-          <div class="visualizer-specs">
-            <div class="visualizer-specs-row">
-              <span>Phase Output:</span>
-              <strong id="visual-spec-phase">Single-Phase 230V</strong>
-            </div>
-            <div class="visualizer-specs-row" style="margin-top: 0.5rem;">
-              <span>Battery Tech:</span>
-              <strong id="visual-spec-chem">LiFePO4 Lithium (Safest)</strong>
-            </div>
-            <div class="visualizer-specs-row" style="margin-top: 0.5rem;">
-              <span>Solar Charge Controller:</span>
-              <strong id="visual-spec-ctrl">Dual high-speed MPPT</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Customizer Right: Input Option Builders -->
-        <div class="customizer-options">
-          <h4>Customize Specifications</h4>
-          <p class="customizer-intro">Adjust parameters to suit industrial, agricultural, or residential grids. Observe physical visual updates and cost fluctuations instantly.</p>
-
-          <div class="custom-option-group">
-            <label>1. Grid Phase Power</label>
-            <div class="option-cards">
-              <div class="option-card active" data-custom-group="phase" data-value="single">
-                <h5>Single-Phase</h5>
-                <span>Standard Home 230V</span>
-              </div>
-              <div class="option-card" data-custom-group="phase" data-value="three">
-                <h5>Three-Phase</h5>
-                <span>Heavy Load / Industrial (+₦1,200,000)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="custom-option-group">
-            <label>2. Battery Energy Cell Chemistry</label>
-            <div class="option-cards">
-              <div class="option-card active" data-custom-group="chemistry" data-value="lifepo4">
-                <h5>LiFePO4 (LFP)</h5>
-                <span>Standard Safety (6000+ Cycles)</span>
-              </div>
-              <div class="option-card" data-custom-group="chemistry" data-value="lto">
-                <h5>LTO (Titanate)</h5>
-                <span>Extreme Temps / Lifespan (+₦1,800,000)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="custom-option-group">
-            <label>3. Solar Charging Unit Speed</label>
-            <div class="option-cards">
-              <div class="option-card active" data-custom-group="controller" data-value="mppt">
-                <h5>Dual MPPT</h5>
-                <span>Standard Charging Tracker</span>
-              </div>
-              <div class="option-card" data-custom-group="controller" data-value="quad-mppt">
-                <h5>Quad MPPT</h5>
-                <span>Advanced Charging Tracker (+₦600,000)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="customizer-actions">
-            <div style="flex-grow: 1;">
-              <p style="font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Estimated Configuration Cost</p>
-              <div style="font-size: 2rem; font-weight: 800; color: var(--secondary);" id="custom-price-display">₦3,700,000</div>
-            </div>
-            <button class="btn btn-primary" id="add-custom-to-quote" style="display: flex; align-items: center; justify-content: center; padding: 0 2rem; font-size: 1rem;">Add Custom Build to Quote</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Solution Sub-Section C: Premium Solar Hardware Catalog -->
-    <div class="solution-block catalog-block" id="products">
-      <div class="block-header">
-        <h3>Step 3: Browse Our High-Performance Core Catalog</h3>
-        <p>Purchase custom build kits, add individual component expansions, or browse certified DIY installation gear. Everything is fully warrantied for premium home deployment.</p>
-      </div>
-
-      <!-- Live Interactive Filter Tabs and Search Bar -->
-      <div class="catalog-controls">
-        <div class="filter-tabs">
-          <button class="btn filter-btn active" data-filter="all">All Equipment</button>
-          <button class="btn filter-btn" data-filter="inverters">Inverters</button>
-          <button class="btn filter-btn" data-filter="batteries">Batteries</button>
-          <button class="btn filter-btn" data-filter="parts">Accessories & Parts</button>
-        </div>
-        <div class="search-bar">
-          <svg viewBox="0 0 24 24">
-            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-          </svg>
-          <input type="text" id="product-search" placeholder="Search catalog..." />
-        </div>
-      </div>
-
-      <!-- Target Grid filled dynamically by Javascript -->
-      <div class="product-grid" id="product-catalog-grid"></div>
     </div>
   </section>
 
@@ -398,159 +194,6 @@
     </div>
   </section>
 
-  <!-- SECTION 4: URGENCY & DIRECT INQUIRY FORM -->
-  <section id="urgency" class="urgency-section">
-    <div class="urgency-inner">
-      <div class="urgency-banner">
-        <div class="urgency-alert">
-          <span class="pulse-dot"></span>
-          <strong>ACTIVE URGENCY NOTICE:</strong> With soaring diesel and petrol costs, switch to solar today. Secure your site audit and lock in current manufacturing prices!
-        </div>
-        <div class="urgency-timer">
-          <div class="timer-title">Free Site Audit & Installation Slot Queue Closes In:</div>
-          <div class="timer-countdown" id="countdown-timer">
-            <div class="timer-unit"><span id="timer-days">00</span><p>Days</p></div>
-            <div class="timer-unit"><span id="timer-hours">00</span><p>Hrs</p></div>
-            <div class="timer-unit"><span id="timer-mins">00</span><p>Mins</p></div>
-            <div class="timer-unit"><span id="timer-secs">00</span><p>Secs</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="inquiry-grid">
-        <div class="inquiry-info">
-          <span class="section-tag">Secure Your Quote</span>
-          <h3>Ready for Zero Utility Bills? Lock in Your Pricing Queue</h3>
-          <p>Due to high demand and rising equipment supply costs, customized inverter builds are currently running on a limited capacity slot. Complete the form to establish your delivery queue position and lock in current manufacturing rates.</p>
-
-          <div class="urgency-stats">
-            <div class="ustat-item">
-              <strong>9</strong>
-              <span>Custom build slots remaining this week</span>
-            </div>
-            <div class="ustat-item">
-              <strong>100%</strong>
-              <span>Free Engineering Site Audit Eligible</span>
-            </div>
-          </div>
-
-          <div class="contact-details">
-            <div class="contact-item">
-              <div class="contact-item-icon">
-                <svg viewBox="0 0 24 24">
-                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                </svg>
-              </div>
-              <div>
-                <h5>Technical Helpdesk</h5>
-                <p>eng-support@solarvision.ng</p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <div class="contact-item-icon">
-                <svg viewBox="0 0 24 24">
-                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                </svg>
-              </div>
-              <div>
-                <h5>HQ Sales Office</h5>
-                <p>+1 (800) 555-SOLAR</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="inquiry-form-wrapper">
-          <form id="direct-inquiry-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="inquiry-name">Full Name</label>
-                <input type="text" id="inquiry-name" placeholder="Isaac Newton" required />
-              </div>
-              <div class="form-group">
-                <label for="inquiry-email">Email Address</label>
-                <input type="email" id="inquiry-email" placeholder="isaac@energy.com" required />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="inquiry-phone">Phone Number (Optional)</label>
-                <input type="tel" id="inquiry-phone" placeholder="+1 (555) 123-4567" />
-              </div>
-              <div class="form-group">
-                <label for="inquiry-system-size">Estimated Sizing Needed</label>
-                <select id="inquiry-system-size">
-                  <option value="not-sure">Not sure yet (I need advice)</option>
-                  <option value="under-5">Under 5kW (Small home / cabin)</option>
-                  <option value="5-10">5kW to 10kW (Standard Home)</option>
-                  <option value="over-10">Over 10kW (Large Home / Business)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="inquiry-message">Project load goals & system requirements</label>
-              <textarea id="inquiry-message" rows="5" placeholder="Share specs of your battery assembly, active appliances, budget constraints, or other electrical parts needed..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem;">Secure Pricing & Lock Queue Position</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KNOWLEDGE BASE & FAQ SECTION -->
-  <section id="faq" class="faq-section">
-    <div class="section-header">
-      <h2>Solar Hardware & DIY Knowledge Base</h2>
-      <p>Have questions about building or configuring your off-grid battery stations? Read our engineering FAQs below.</p>
-    </div>
-
-    <div class="faq-container">
-      <div class="faq-item active">
-        <div class="faq-header">
-          <h4>What is the benefit of a Pure Sine Wave Inverter over Modified Sine?</h4>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-content">
-          <p>Pure sine wave inverters produce clean electricity identical to (or better than) power grid providers. This ensures complex electronic microchips, audio systems, variable-speed fridge pumps, and sensitive household medical equipment operate silently and without risk of overheating or damage.</p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-header">
-          <h4>Can I stack multiple LiFePO4 batteries in parallel?</h4>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-content">
-          <p>Yes, all Solarvision 5.12kWh LiFePO4 modules contain smart integrated BMS hardware that communicates via CANbus. This allows you to safely connect up to 15 modules in parallel to form massive storage systems exceeding 75kWh without external balancing hardware.</p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-header">
-          <h4>Does Solarvision offer DIY inverter and battery parts?</h4>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-content">
-          <p>Absolutely! We support the open-source off-grid and DIY community. We sell loose smart BMS boards (16S 48V Bluetooth enabled), high-grade busbars, solar cabling, quick-disconnect battery lugs, and monitoring Wi-Fi dongles to help users construct custom battery banks safely.</p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-header">
-          <h4>What is the purpose of an MPPT charge controller in the inverter?</h4>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-content">
-          <p>MPPT stands for Maximum Power Point Tracking. It is a highly efficient electronic DC-to-DC converter that monitors solar panel voltages in real-time, matching them dynamically to maximize battery charging rates. It offers up to 30% higher power harvest compared to traditional PWM regulators.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- QUOTE BASKET SLIDE-OUT DRAWER -->
   <div class="quote-drawer" id="quote-drawer">
     <div class="drawer-header">
@@ -603,30 +246,27 @@
       <div class="footer-col">
         <h5>Products</h5>
         <ul>
-          <li><a href="#products">Hybrid Inverters</a></li>
-          <li><a href="#products">LiFePO4 Batteries</a></li>
-          <li><a href="#products">DIY Parts</a></li>
-          <li><a href="#products">Accessories</a></li>
+          <li><a href="shop.html">Hybrid Inverters</a></li>
+          <li><a href="shop.html">LiFePO4 Batteries</a></li>
+          <li><a href="shop.html">DIY Parts</a></li>
+          <li><a href="shop.html">Accessories</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h5>Tools</h5>
         <ul>
-          <li><a href="#calculator">Sizing Calculator</a></li>
-          <li><a href="#customizer">Visual System Customizer</a></li>
-          <li><a href="#faq">Knowledge Base</a></li>
-          <li><a href="#urgency">Inquiry Helpdesk</a></li>
+          <li><a href="calculator.html">Sizing Calculator</a></li>
+          <li><a href="shop.html">Visual System Customizer</a></li>
+          <li><a href="contact.html">Book Site Audit</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h5>Company</h5>
         <ul>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#urgency">Contact Support</a></li>
-          <li><a href="#">Dealer Network</a></li>
-          <li><a href="#">Warranty Registry</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
         </ul>
       </div>
     </div>
