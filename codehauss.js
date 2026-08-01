@@ -19,10 +19,6 @@ const appearOnScroll = new IntersectionObserver(function (entries, observer) {
 faders.forEach(fader => {
   appearOnScroll.observe(fader);
 });
-fetch('projects.json')
-  .then(res => res.json())
-  .then(data => console.log("Loaded projects:", data))
-  .catch(err => console.error("Error:", err));
 
 // Load portfolio dynamically
 async function loadProjects() {
@@ -34,9 +30,16 @@ async function loadProjects() {
     projects.forEach(project => {
       const card = document.createElement('div');
       card.classList.add('project-card');
+
+      let linkButton = '';
+      if (project.link) {
+        linkButton = `<a href="${project.link}" class="btn" style="display:inline-block; margin-top: 15px; font-size: 0.85rem; padding: 6px 15px; background: #0078ff; color: white;">View Live</a>`;
+      }
+
       card.innerHTML = `
         <h3>${project.title}</h3>
         <p>${project.description}</p>
+        ${linkButton}
       `;
       container.appendChild(card);
     });
@@ -54,31 +57,38 @@ let charIndex = 0;
 const typingElement = document.getElementById("typing");
 
 function typeEffect() {
-  if (charIndex < roles[roleIndex].length) {
-    typingElement.textContent += roles[roleIndex].charAt(charIndex);
-    charIndex++;
-    setTimeout(typeEffect, 100);
-  } else {
-    setTimeout(eraseEffect, 2000);
+  if (typingElement) {
+    if (charIndex < roles[roleIndex].length) {
+      typingElement.textContent += roles[roleIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeEffect, 100);
+    } else {
+      setTimeout(eraseEffect, 2000);
+    }
   }
 }
 
 function eraseEffect() {
-  if (charIndex > 0) {
-    typingElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
-    charIndex--;
-    setTimeout(eraseEffect, 50);
-  } else {
-    roleIndex = (roleIndex + 1) % roles.length;
-    setTimeout(typeEffect, 500);
+  if (typingElement) {
+    if (charIndex > 0) {
+      typingElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
+      charIndex--;
+      setTimeout(eraseEffect, 50);
+    } else {
+      roleIndex = (roleIndex + 1) % roles.length;
+      setTimeout(typeEffect, 500);
+    }
   }
 }
 
 document.addEventListener("DOMContentLoaded", typeEffect);
 
 // Contact form handler
-document.getElementById("contact-form").addEventListener("submit", function (e) {
-  e.preventDefault();
-  alert("Thanks for reaching out! I'll get back to you soon. 😊");
-  this.reset();
-});
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Thanks for reaching out! I'll get back to you soon. 😊");
+    this.reset();
+  });
+}

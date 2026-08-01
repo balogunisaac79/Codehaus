@@ -1,14 +1,22 @@
 [
   {
+    "title": "Solarvision Nigeria E-commerce Platform",
+    "description": "Premium industrial hybrid solar inverters, lithium batteries, and DIY parts catalogue (solarvision.ng), featuring a live system sizing calculator and interactive hardware builder optimized for the Nigerian grid.",
+    "link": "solarvision.html"
+  },
+  {
     "title": "Portfolio Website",
-    "description": "A sleek personal portfolio showcasing developer skills."
+    "description": "A sleek personal portfolio showcasing developer skills.",
+    "link": "#home"
   },
   {
     "title": "E-commerce Store",
-    "description": "A modern online store built with responsive design and dynamic features."
+    "description": "A modern online store built with responsive design and dynamic features.",
+    "link": "#projects"
   },
   {
     "title": "Business Landing Page",
-    "description": "A high-conversion landing page for startups and brands."
+    "description": "A high-conversion landing page for startups and brands.",
+    "link": "#projects"
   }
 ]

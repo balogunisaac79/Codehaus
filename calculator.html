@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Sizing Calculator | Solarvision Nigeria</title>
+  <link rel="stylesheet" href="solarvision.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-container">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 7v10M7 12h10" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">Solar<span>vision</span></div>
+      </div>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="solarvision.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="shop.html" class="nav-link">DIY Shop</a>
+        <a href="calculator.html" class="nav-link active">Sizing Calculator</a>
+        <a href="contact.html" class="nav-link">Book Site Audit</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn cart-icon-btn" id="cart-icon-btn" aria-label="Inquiry Basket">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <a href="contact.html" class="btn btn-primary">Book Site Audit</a>
+        <button class="btn menu-toggle" aria-label="Toggle navigation" id="menu-toggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CALCULATOR SECTION -->
+  <section class="solution-section">
+    <div class="section-header">
+      <span class="section-tag">Zero Guesswork</span>
+      <h2>Calculate Your Household Load & Sizing</h2>
+      <p>Identify your load profiles dynamically. Avoid over-purchasing capacity or bottlenecking backup limits during grid outages.</p>
+    </div>
+
+    <div class="solution-block calculator-block" id="calculator">
+      <div class="block-header">
+        <h3>System Load Sizing Estimates</h3>
+        <p>Add appliances or edit values to configure your home output capacity.</p>
+      </div>
+
+      <div class="calculator-wrapper">
+        <div class="calc-inputs">
+          <h4 class="calc-title">Configure Your Loads</h4>
+
+          <div class="calc-form-group">
+            <label for="monthly-energy">Estimated Monthly Electricity Bill (kWh)</label>
+            <input type="number" id="monthly-energy" min="0" value="450" placeholder="e.g. 450" />
+          </div>
+
+          <div class="calc-form-group">
+            <label for="backup-hours">Desired Essential Backup Duration (Hours)</label>
+            <select id="backup-hours">
+              <option value="2">2 Hours (Standard Outage)</option>
+              <option value="4" selected>4 Hours (Extended Load-shedding)</option>
+              <option value="8">8 Hours (Overnight Autonomy)</option>
+              <option value="12">12 Hours (Half-Day Off-Grid)</option>
+            </select>
+          </div>
+
+          <div class="calc-form-group">
+            <label>Identify Active Essential Appliances (Simultaneous Peak Load):</label>
+            <div class="appliance-selector">
+              <label class="appliance-checkbox-label">
+                <input type="checkbox" class="appliance-checkbox" value="1500" checked />
+                Air Conditioner / Heater (1500W)
+              </label>
+              <label class="appliance-checkbox-label">
+                <input type="checkbox" class="appliance-checkbox" value="300" checked />
+                Fridge / Freezer (300W)
+              </label>
+              <label class="appliance-checkbox-label">
+                <input type="checkbox" class="appliance-checkbox" value="1000" />
+                Microwave / Kettle (1000W)
+              </label>
+              <label class="appliance-checkbox-label">
+                <input type="checkbox" class="appliance-checkbox" value="200" checked />
+                Television & Internet (200W)
+              </label>
+              <label class="appliance-checkbox-label">
+                <input type="checkbox" class="appliance-checkbox" value="150" checked />
+                Home Lighting (150W)
+              </label>
+              <label class="appliance-checkbox-label">
+                <input type="checkbox" class="appliance-checkbox" value="500" />
+                Water Pump (500W)
+              </label>
+            </div>
+          </div>
+
+          <button class="btn calc-btn" id="calc-btn">Calculate Power Setup</button>
+        </div>
+
+        <div class="calculator-outputs">
+          <h4 class="calc-title">Engineered Capacity Target</h4>
+
+          <div class="result-card">
+            <div class="result-title">Hybrid Inverter Size</div>
+            <div class="result-value" id="rec-inverter">5kW</div>
+            <p class="result-description">Required inverter size calculated with 25% safety overhead to handle starting induction currents safely.</p>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Recommended Battery Bank Capacity</div>
+            <div class="result-value" id="rec-battery">10.75 kWh</div>
+            <p class="result-description">Calculated target using high-grade Lithium LiFePO4 batteries limited to max 80% Depth-of-Discharge (DoD) for cell longevity.</p>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">Required Solar Panel Array</div>
+            <div class="result-value" id="rec-solar">4.5 kW</div>
+            <p class="result-description">Target solar array generation required to completely recharge standard reserves assuming 4.5 average daily peak sun hours.</p>
+          </div>
+
+          <div class="rec-system-box">
+            <h5>Matching Hardware Pack:</h5>
+            <ul>
+              <li>Inverter: <strong id="rec-inverter-model">5kW Smart Hybrid Inverter</strong></li>
+              <li>Batteries: <strong id="rec-battery-modules">2 x 5.12kWh LiFePO4 Module(s)</strong></li>
+              <li>Panels: <strong id="rec-panels-count">10 x 450W Mono Solar Panels</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KNOWLEDGE BASE & FAQ SECTION -->
+  <section id="faq" class="faq-section">
+    <div class="section-header">
+      <h2>Solar Sizing FAQ</h2>
+      <p>Have questions about building or configuring your off-grid battery stations? Read our engineering FAQs below.</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item active">
+        <div class="faq-header">
+          <h4>What is the benefit of a Pure Sine Wave Inverter over Modified Sine?</h4>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-content">
+          <p>Pure sine wave inverters produce clean electricity identical to (or better than) power grid providers. This ensures complex electronic microchips, audio systems, variable-speed fridge pumps, and sensitive household medical equipment operate safely.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-header">
+          <h4>Can I stack multiple LiFePO4 batteries in parallel?</h4>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-content">
+          <p>Yes, all Solarvision 5.12kWh LiFePO4 modules contain smart integrated BMS hardware that communicates via CANbus. This allows you to safely connect up to 15 modules in parallel to form massive storage systems exceeding 75kWh without external balancing hardware.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BASKET SLIDE-OUT DRAWER -->
+  <div class="quote-drawer" id="quote-drawer">
+    <div class="drawer-header">
+      <h3>Inquiry Basket</h3>
+      <button class="btn drawer-close-btn" id="drawer-close-btn">✕</button>
+    </div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div class="drawer-footer" id="drawer-footer" style="display: none;">
+      <div class="drawer-footer-row">
+        <span>Est. Configuration Total:</span>
+        <span id="est-total">₦0</span>
+      </div>
+      <button class="btn quote-checkout-btn" id="quote-checkout-btn">Submit Quote Request</button>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- SUCCESS MODAL POPUP -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon-success">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </div>
+      <h3>Inquiry Received!</h3>
+      <p id="modal-message">Your custom specs have been submitted successfully. A Solarvision Nigeria solar engineer will contact you shortly.</p>
+      <button class="btn btn-primary" id="modal-close-btn" style="padding: 0.75rem 2rem;">Awesome, Thanks!</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="solar-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>Solar<span>vision</span></h4>
+        <p>Engineering premium hybrid inverters, safe battery packs, and open-source DIY hardware for a decentralized power grid.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">t</a>
+          <a href="#" class="social-btn">in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="shop.html">Hybrid Inverters</a></li>
+          <li><a href="shop.html">LiFePO4 Batteries</a></li>
+          <li><a href="shop.html">DIY Parts</a></li>
+          <li><a href="shop.html">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <ul>
+          <li><a href="calculator.html">Sizing Calculator</a></li>
+          <li><a href="shop.html">Visual System Customizer</a></li>
+          <li><a href="contact.html">Book Site Audit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Solarvision Nigeria Ltd. All rights reserved. Powered by Codehaus.</p>
+      <p>Terms of Service | Privacy Policy</p>
+    </div>
+  </footer>
+
+  <script src="solarvision.js"></script>
+</body>
+</html>
